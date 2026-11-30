@@ -18,3 +18,5 @@ Why this exists: Cal.diy publishes no images, and its build needs 6–16 GB of m
 Run it from **Actions → Build Cal.diy images → Run workflow**. Pin `upstream_ref` to a full 40-character commit SHA (a short SHA fails checkout) so a rebuild is reproducible.
 
 The server runs it at `cal.tipline.ai`, from `/opt/cal-diy` on the n8n droplet.
+
+**Encryption key backup.** `tools/store_encryption_key.sh` copies the server's `CALENDSO_ENCRYPTION_KEY` into Infisical ("Impact 11 Private", `CAL_DIY_CALENDSO_ENCRYPTION_KEY`) and checks the two match by hash. Cal.diy encrypts connected-calendar tokens with that key, so a database restore without it leaves every calendar connection unreadable. Run it by hand: `bash tools/store_encryption_key.sh`.
